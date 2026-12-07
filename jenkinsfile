@@ -20,6 +20,8 @@ pipeline {
 
         stage('Unit Test') {
             steps {
+                bat 'mvn test install'
+
                 bat 'echo Unit Tests'
             }
         }
