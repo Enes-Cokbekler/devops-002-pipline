@@ -14,6 +14,12 @@ pipeline {
             }
         }
 
+        stage('Unit Test') {
+                    steps {
+                    bat 'Unit Tests'
+                    }
+        }
+
 
         stage('Docker Image') {
             steps {
@@ -38,6 +44,12 @@ pipeline {
                             kubernetesDeploy (configs: 'deploymentservice.yaml', kubeconfigId: 'kuberetes')
                         }
                     }
-                }
+        }
+
+        stage('Docker Image to Clean') {
+                    steps {
+                        bat echo 'Docker Image to Clean'
+                    }
+        }
     }
 }
