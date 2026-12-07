@@ -1,7 +1,7 @@
 pipeline {
     agent any
 
-    tools{
+    tools {
         maven 'Maven3'
         jdk 'JDK17'
     }
@@ -9,29 +9,28 @@ pipeline {
     stages {
         stage('Build Maven') {
             steps {
-            checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/Enes-Cokbekler/devops-002-pipline']])
-            bat 'mvn clean install'
+                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/Enes-Cokbekler/devops-002-pipeline']])
+                bat 'mvn clean install'
             }
         }
 
         stage('Unit Test') {
-                    steps {
-                    bat 'echo Unit Tests'
-                    }
-        }
-
-
-        stage('Docker Image') {
             steps {
-            bat 'docker build -t enescokbekler/my-application .'
+                bat 'echo Unit Tests'
             }
         }
 
- stage('Docker Image to DockerHub') {
+        stage('Docker Image') {
             steps {
-                script{
+                bat 'docker build -t enescokbekler/my-application .'
+            }
+        }
+
+        stage('Docker Image to DockerHub') {
+            steps {
+                script {
                     withCredentials([string(credentialsId: 'dockerhub', variable: 'dockerhub')]) {
-                        bat 'echo docker login -u enescokbekler -p ${dockerhub}'
+                        bat "docker login -u enescokbekler -p ${dockerhub}"
                         bat 'docker push enescokbekler/my-application:latest'
                     }
                 }
@@ -39,17 +38,15 @@ pipeline {
         }
 
         stage('Deploy Kubernetes') {
-                    steps {
-                        script{
-                            kubernetesDeploy (configs: 'deploymentservice.yaml', kubeconfigId: 'kuberetes')
-                        }
-                    }
+            steps {
+                bat 'kubectl apply -f deploymentservice.yaml'
+            }
         }
 
         stage('Docker Image to Clean') {
-                    steps {
-                        bat 'echo Docker Image to Clean'
-                    }
+            steps {
+                bat 'echo Docker Image to Clean'
+            }
         }
     }
 }
