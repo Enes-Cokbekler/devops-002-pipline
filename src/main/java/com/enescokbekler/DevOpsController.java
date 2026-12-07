@@ -23,6 +23,7 @@ public class DevOpsController {
     //  http://localhost:8080/info
     @GetMapping("/info")
     public String info(){
-        return "devops info:  " + LocalDateTime.now();
+        //return "devops info:  " + LocalDateTime.now();
+        return "devops info:  ";
     }
 }
