@@ -9,7 +9,11 @@ pipeline {
     stages {
         stage('Build Maven') {
             steps {
-                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/Enes-Cokbekler/devops-002-pipeline']])
+                checkout scmGit(
+                    branches: [[name: '*/main']],
+                    extensions: [],
+                    userRemoteConfigs: [[url: 'https://github.com/Enes-Cokbekler/devops-002-pipline']]
+                )
                 bat 'mvn clean install'
             }
         }
@@ -30,7 +34,7 @@ pipeline {
             steps {
                 script {
                     withCredentials([string(credentialsId: 'dockerhub', variable: 'dockerhub')]) {
-                        bat "docker login -u enescokbekler -p ${dockerhub}"
+                        bat 'docker login -u enescokbekler -p %dockerhub%'
                         bat 'docker push enescokbekler/my-application:latest'
                     }
                 }
@@ -39,7 +43,9 @@ pipeline {
 
         stage('Deploy Kubernetes') {
             steps {
-                bat 'kubectl apply -f deploymentservice.yaml'
+                script {
+                    kubernetesDeploy(configs: 'deploymentservice.yaml', kubeconfigId: 'kuberetes')
+                }
             }
         }
 
