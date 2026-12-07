@@ -48,7 +48,7 @@ pipeline {
 
         stage('Docker Image to Clean') {
                     steps {
-                        bat echo 'Docker Image to Clean'
+                        bat 'echo Docker Image to Clean'
                     }
         }
     }
