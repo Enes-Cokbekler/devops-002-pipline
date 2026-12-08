@@ -31,7 +31,7 @@ pipeline {
                 bat 'docker build -t enescokbekler/my-application .'
             }
         }
-
+/*
         stage('Docker Image to DockerHub') {
             steps {
                 script {
@@ -50,11 +50,13 @@ pipeline {
                 }
             }
         }
-
+*/
         stage('Docker Image to Clean') {
             steps {
-                bat 'echo Docker Image to Clean'
+                bat 'echo docker rmi enescokbekler/my-application:latest'
             }
         }
+
+        stage()
     }
 }
