@@ -56,7 +56,5 @@ pipeline {
                 bat 'echo docker rmi enescokbekler/my-application:latest'
             }
         }
-
-        stage()
     }
 }
